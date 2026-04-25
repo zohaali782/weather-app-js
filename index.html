@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App 🌤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app-wrapper">
+      <div class="card">
+        <h1 class="app-title">🌤️ Weather App</h1>
+        <p class="app-subtitle">Search any city in the world</p>
+
+        <form class="search-form" id="searchForm">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="cityInput"
+              class="search-input"
+              placeholder="Enter city name... e.g Karachi"
+              autocomplete="off"
+            />
+            <div class="suggestions-box" id="suggestionsBox"></div>
+          </div>
+          <button type="submit" class="search-btn">Search 🔍</button>
+        </form>
+
+        <!-- Current Location Button -->
+        <button class="location-btn" id="locationBtn">
+          📍 Use My Current Location
+        </button>
+
+        <div class="error-msg" id="errorMsg">
+          ❌ City not found! Please check the spelling.
+        </div>
+
+        <div class="loader" id="loader">
+          <div class="spinner"></div>
+          <p>Fetching weather...</p>
+        </div>
+
+        <div class="weather-result" id="weatherResult">
+          <div class="city-name" id="cityName"></div>
+          <div class="date" id="dateTime"></div>
+
+          <img
+            class="weather-icon"
+            id="weatherIcon"
+            src=""
+            alt="weather icon"
+          />
+
+          <div class="temperature" id="temperature"></div>
+          <div class="description" id="description"></div>
+
+          <!-- Celsius Fahrenheit Toggle -->
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="celsiusBtn">°C</button>
+            <button class="unit-btn" id="fahrenheitBtn">°F</button>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-box">
+              <span class="detail-icon"
+                ><i class="fa-solid fa-droplet"></i
+              ></span>
+              <span class="detail-label">Humidity</span>
+              <span class="detail-value" id="humidity">-</span>
+            </div>
+            <div class="detail-box">
+              <span class="detail-icon"><i class="fa-solid fa-wind"></i></span>
+              <span class="detail-label">Wind Speed</span>
+              <span class="detail-value" id="windSpeed">-</span>
+            </div>
+            <div class="detail-box">
+              <span class="detail-icon"
+                ><i class="fa-solid fa-temperature-half"></i
+              ></span>
+              <span class="detail-label">Feels Like</span>
+              <span class="detail-value" id="feelsLike"></span>
+            </div>
+            <div class="detail-box">
+              <span class="detail-icon"><i class="fa-solid fa-eye"></i></span>
+              <span class="detail-label">Visibility</span>
+              <span class="detail-value" id="visibility">-</span>
+            </div>
+          </div>
+
+          <!-- Sunrise Sunset Section -->
+          <div class="sun-section">
+            <div class="sun-box">
+              <span class="sun-icon"><i class="fa-solid fa-sun"></i></span>
+              <span class="sun-label">Sunrise</span>
+              <span class="sun-value" id="sunrise">-</span>
+            </div>
+            <div class="sun-divider"></div>
+            <div class="sun-box">
+              <span class="sun-icon"><i class="fa-solid fa-moon"></i></span>
+              <span class="sun-label">Sunset</span>
+              <span class="sun-value" id="sunset">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
